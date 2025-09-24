@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simple E-Commerce Store</title>
+
+
+  <!-- Bootstrap CSS CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+
+  <!-- Font Awesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  
+  <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+
+<body>
+	
+	 <!-- Header -->
+
+
+	  <header class="bg-info border-bottom py-3 position-relative fixed-top ">
+	    <div class="container">
+	      <nav class="navbar navbar-expand-lg navbar-light bg-info">
+	        <a href="./index.html" class="navbar-brand text-primary fw-bold">Multi-Store</a>
+
+	        <!-- Hamburger Button -->
+	        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent"
+	          aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+	          <span class="navbar-toggler-icon"></span>
+	        </button>
+
+	        <!-- Collapsible Content -->
+	        <div class="collapse navbar-collapse" id="navbarContent">
+	          <ul class="navbar-nav me-auto mb-2 mb-lg-0 gap-2">
+	            <li class="nav-item">
+	              <a class="nav-link active" href="#">Home</a>
+	            </li>
+	            <li class="nav-item">
+	              <a class="nav-link" href="#">About</a>
+	            </li>
+	            <li class="nav-item">
+	              <a class="nav-link" href="#">Services</a>
+	            </li>
+	            <li class="nav-item">
+	              <a class="nav-link" href="#">Deals</a>
+	            </li>
+	            <li class="nav-item">
+	              <a class="nav-link" href="#contact">Contact</a>
+	            </li>
+
+	            <!-- Categories Dropdown -->
+	            <li class="nav-item dropdown">
+	              <a class="nav-link dropdown-toggle" href="#" id="categoriesDropdown" role="button"
+	                data-bs-toggle="dropdown" aria-expanded="false">
+	                Categories
+	              </a>
+	              <ul class="dropdown-menu" aria-labelledby="categoriesDropdown">
+	                <li><button class="dropdown-item category-btn" data-cat="mens">Mens</button></li>
+	                <li><button class="dropdown-item category-btn" data-cat="womens">Womens</button></li>
+	                <li><button class="dropdown-item category-btn" data-cat="kids">Kids</button></li>
+	                <li><button class="dropdown-item category-btn" data-cat="electronics">Electronics</button></li>
+	              </ul>
+	            </li>
+	          </ul>
+
+
+	          <button id="theme-toggle">🌙 Dark Mode</button>
+
+	          <!-- Right Side Buttons -->
+	          <div class="d-flex align-items-center gap-2">
+	            <select class="form-select form-select-sm" style="width: auto;" aria-label="Select location">
+	              <option selected disabled>Select Location</option>
+	              <option value="delhi">Delhi</option>
+	              <option value="mumbai">Mumbai</option>
+	              <option value="bangalore">Bangalore</option>
+	              <option value="kolkata">Kolkata</option>
+	            </select>
+
+	            <a href="/signup" class="btn btn-secondary btn-sm">Register</a>
+	           
+				
+				<a th:href="${session['active-user']} != null ? '/logout' : '/loginpage'"
+				   th:text="${session['active-user']} != null ? 'Logout' : 'Login'"
+				   th:classappend="${session['active-user']} != null ? 'btn btn-danger btn-sm' : 'btn btn-secondary btn-sm'">
+				</a>
+	            
+
+	            <button id="open-cart-btn" class="btn position-relative">
+					<img th:src="@{/image/carticon.png}" alt="Site Logo" />
+
+	              <span id="cart-count"
+	                class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-light">
+	                0
+	              </span>
+	            </button>
+	          </div>
+	        </div>
+	      </nav>
+	    </div>
+
+	  </header>
+	  
+	  <!-- Categories  Dropdown -->
+	  <p class="text-center bg-light p-1 rounded fw-semibold fs-5 text-primary"
+	     th:if="${session['active-user'] != null}"
+	     th:text="'Hello, ' + ${session['active-user'].firstname} + '!'">
+	  </p>
+
+	  
+	 
+
+
+
+
+
+	<!-- Landing Page Carousel -->
+	<section id="landing-carousel" class="mb-4">
+	  <div id="mainCarousel" class="carousel slide" data-bs-ride="carousel">
+	    <div class="carousel-indicators">
+	      <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+	      <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+	      <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+	    </div>
+
+	
+	  <div class="carousel-inner text-center h-100">
+	    <div class="carousel-item active h-100">
+	      <img th:src="@{/image/3255317.jpg}" class="d-block mx-auto w-100 h-" style="object-fit: cover;" alt="Welcome Slide">
+	      <div class="carousel-caption d-none d-md-block">
+	        <h5 style="color: black;">Welcome to Multi-Store</h5>
+	        <p style="color: black;">Your one-stop destination for everything!</p>
+	        <a href="#product-container" class="btn btn-primary">Shop Now</a>
+	      </div>
+	    </div>
+	  </div>
+	
+
+
+	    <!-- Navigation Controls -->
+	    <button class="carousel-control-prev" type="button" data-bs-target="#mainCarousel" data-bs-slide="prev">
+	      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+	      <span class="visually-hidden">Previous</span>
+	    </button>
+	    <button class="carousel-control-next" type="button" data-bs-target="#mainCarousel" data-bs-slide="next">
+	      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+	      <span class="visually-hidden">Next</span>
+	    </button>
+	  </div>
+	</section>
+
+
+	  <!-- FILTER AND SEARCH SECTION -->
+	  <!-- Filter and Search -->
+	  <section class="container my-4">
+	    <div class="row g-3 align-items-center">
+	      <div class="col-md-6">
+	        <input type="text" id="search-input" class="form-control" placeholder="Search by product name..." />
+	      </div>
+	      <div class="col-md-6">
+	        <select id="price-filter" class="form-select">
+	          <option value="all">All Prices</option>
+	          <option value="0-25">Under $25</option>
+	          <option value="25-50">$25 - $50</option>
+	          <option value="50-100">$50 - $100</option>
+	          <option value="100-500">$100 - $500</option>
+	          <option value="500-700">$500 - $700</option>
+	          <option value="700-1000">$700 - $1000</option>
+	          <option value="above 1000">Above $1000</option>
+	        </select>
+	      </div>
+	    </div>
+	  </section>
+
+
+	  <!-- <div><img src="filter.png" alt=""></div> -->
+
+
+	
+	  
+	  <main class="product-container py-4">
+	    <section aria-live="polite" aria-relevant="additions removals" aria-atomic="true">
+	      <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4" id="product-container">
+	        <!-- Dynamically inserted products here -->
+	      </div>
+	    </section>
+	  </main>
+
+	  <!-- Cart 
+	  <div class="modal fade" id="cart-modal" tabindex="-1" aria-labelledby="cart-header" aria-hidden="true">
+	    <div class="modal-dialog modal-dialog-scrollable">
+	      <div class="modal-content">
+	        <header class="modal-header bg-primary text-white" id="cart-header">
+	          <h2 class="modal-title">Your Cart</h2>
+	          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+	        </header>
+	        <div class="modal-body" id="cart-list" tabindex="0" aria-live="polite" aria-relevant="all" aria-atomic="true">
+				
+				
+	           Cart items dynamically inserted
+	        </div>
+	        <footer class="modal-footer d-flex justify-content-between align-items-center">
+	          <div id="cart-total" class="fw-bold">Total: $0.00</div>
+	          <button type="button" class="btn btn-success" id="buy-now-cart-btn">Buy Now</button>
+	        </footer>
+	      </div>
+	    </div>
+	  </div>Modal -->
+	  
+	  
+	  <div class="modal fade" id="cart-modal" tabindex="-1" aria-labelledby="cart-header">
+	    <div class="modal-dialog modal-dialog-scrollable">
+	      <div class="modal-content">
+	        <header class="modal-header bg-primary text-white" id="cart-header">
+	          <h2 class="modal-title">Your Cart</h2>
+	          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+	        </header>
+	        <div class="modal-body" id="cart-list" tabindex="0" aria-live="polite" aria-relevant="all" aria-atomic="true">
+	          <!-- Cart items dynamically inserted -->
+	        </div>
+	        <footer class="modal-footer d-flex justify-content-between align-items-center">
+	          <div id="cart-total" class="fw-bold">Total: $0.00</div>
+	          <button type="button" class="btn btn-success" id="buy-now-cart-btn">Buy Now</button>
+	        </footer>
+	      </div>
+	    </div>
+	  </div>
+
+	  
+
+	  <!-- Footer -->
+	  <footer class="bg-dark text-white pt-5 pb-3">
+	    <div class="container">
+	      <div class="row gy-4">
+	    
+	        <div class="col-md-6">
+	          <h2><i class="fas fa-address-card me-2"></i>Contact</h2>
+	          <form >
+	            <div class="mb-3">
+	              <input type="text" class="form-control" placeholder="Your Name" required>
+	            </div>
+	            <div class="mb-3">
+	              <input type="email" class="form-control" placeholder="Your Email" required>
+	            </div>
+	            <div class="mb-3">
+	              <textarea  class="form-control" rows="5" placeholder="How Can I Help You?" required></textarea>
+	            </div>
+	            <button type="submit" class="btn btn-primary">GET IN TOUCH!</button>
+	          </form>
+	        </div>
+
+	        <!-- Info -->
+	        <div class="col-md-6">
+	          <h3>Connect with us</h3>
+	          <p>Lorem Ipsum has been the industry's standard dummy text ever since the 1500s...</p>
+
+	          <h4>Our Address</h4>
+	          <p><i class="fas fa-map-marker-alt me-2"></i>Delhi, India</p>
+	          <p><i class="fas fa-phone me-2"></i>xxxxxxxxxx</p>
+	          <p><i class="fas fa-envelope me-2"></i>xxxxxx@gmail.com</p>
+
+	          <h4>Site Owners</h4>
+			  <p><strong>Satish Kumar</strong></p>
+	          <p><strong>Lakshay Kumar</strong></p>
+	          <p><strong>Nishant Kumar</strong></p>
+	          <p><strong>Mukesh</strong></p>
+
+	          <div class="mt-3">
+	            <a href="#" class="btn btn-outline-light btn-sm me-2"><i class="fab fa-linkedin-in"></i></a>
+	            <a href="https://github.com/mukesh-707/spring-boot-frontend-back" class="btn btn-outline-light btn-sm me-2"><i class="fab fa-github"></i></a>
+	            <a href="#" class="btn btn-outline-light btn-sm"><i class="fab fa-whatsapp"></i></a>
+	          </div>
+	        </div>
+	      </div>
+	      <div class="text-center pt-4">
+	        <p class="mb-0">&copy; 2025 Lakshay, Nishant & Mukesh. 🔴All rights reserved.</p>
+	      </div>
+	    </div>
+	  </footer>
+
+	  
+	  
+	  
+  
+ 
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+
+
+  
+  <script th:src="@{/js/script.js}"></script>
+
+  </body>
+</html>
